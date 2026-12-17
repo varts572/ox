@@ -1,0 +1,128 @@
+.oxnb-price-pin {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background-color: var(--brand-primary);
+  color: var(--text-inverse);
+  border: 2px solid #ffffff;
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-card);
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.oxnb-price-pin:hover,
+.oxnb-price-pin.is-hovered {
+  transform: scale(1.06);
+  border-color: var(--brand-secondary);
+  background-color: var(--brand-primary-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.oxnb-price-pin.is-active {
+  transform: scale(1.08);
+  background-color: var(--brand-secondary);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(166, 124, 82, 0.32), var(--shadow-floating);
+}
+
+.oxnb-price-pin:focus-visible {
+  outline: 2px solid var(--brand-secondary);
+  outline-offset: 2px;
+}
+
+.oxnb-hotspot-marker {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--brand-secondary);
+  color: var(--brand-secondary-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.oxnb-hotspot-marker:hover,
+.oxnb-hotspot-marker:focus-visible {
+  transform: scale(1.08);
+  background-color: var(--brand-secondary-soft);
+  outline: 2px solid var(--brand-secondary);
+  outline-offset: 2px;
+}
+
+.oxnb-hotspot-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: 10px;
+  background-color: var(--brand-primary);
+  color: var(--text-inverse);
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.oxnb-hotspot-marker:hover .oxnb-hotspot-tooltip,
+.oxnb-hotspot-marker:focus-visible .oxnb-hotspot-tooltip {
+  opacity: 1;
+}
+
+.oxnb-map-popup.maplibregl-popup {
+  max-width: 288px !important;
+  z-index: 40;
+}
+
+.oxnb-map-popup .maplibregl-popup-content {
+  padding: 0;
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-floating);
+  overflow: hidden;
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
+.oxnb-map-popup .maplibregl-popup-close-button {
+  width: 36px;
+  height: 36px;
+  top: 8px;
+  right: 8px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--text-primary);
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.oxnb-map-popup .maplibregl-popup-close-button:hover {
+  background-color: var(--bg-surface-subtle);
+}
+
+.oxnb-map-popup .maplibregl-popup-tip {
+  border-top-color: var(--bg-surface);
+}

@@ -1,0 +1,270 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  phone        String?
+  role         String   @default("customer")
+  promoOptIn   Boolean  @default(false)
+  tokenVersion Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  managedProperties   Property[]           @relation("AgentProperties")
+  assignedLeads       Lead[]               @relation("AgentLeads")
+  customerSurveys     Survey[]             @relation("CustomerSurveys")
+  assignedSurveys     Survey[]             @relation("AgentSurveys")
+  favorites           Favorite[]
+  savedFilters        SavedFilter[]
+  passwordResetTokens PasswordResetToken[]
+  leadActivities      LeadActivity[]
+  auditLogs           AuditLog[]
+
+  @@index([role])
+  @@index([promoOptIn])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model Property {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  area            String
+  clusterName     String
+  category        String
+  status          String   @default("Tersedia")
+  price           BigInt
+  landArea        Int
+  buildingArea    Int?
+  floors          Int?
+  bedrooms        Int?
+  bathrooms       Int?
+  condition       String
+  description     String   @db.Text
+  metaTitle       String?
+  metaDescription String?  @db.Text
+  extraSpecs      Json?
+  facilities      Json     @default("[]")
+  images          Json     @default("[]")
+  latitude        Float
+  longitude       Float
+  agentId         String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  agent           User?             @relation("AgentProperties", fields: [agentId], references: [id], onDelete: SetNull)
+  hotspots        PropertyHotspot[]
+  leads           Lead[]
+  surveys         Survey[]
+  favorites       Favorite[]
+  analyticsEvents AnalyticsEvent[]
+  chatLogs        ChatLog[]
+
+  @@index([area, category, status, price, slug])
+  @@index([status, createdAt])
+  @@index([agentId])
+}
+
+model Hotspot {
+  id        String @id @default(cuid())
+  name      String
+  category  String
+  area      String
+  latitude  Float
+  longitude Float
+
+  properties PropertyHotspot[]
+
+  @@unique([name, area])
+  @@index([category, area])
+}
+
+model PropertyHotspot {
+  propertyId   String
+  hotspotId    String
+  distanceKm   Float
+  driveMinutes Int
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  hotspot  Hotspot  @relation(fields: [hotspotId], references: [id], onDelete: Cascade)
+
+  @@id([propertyId, hotspotId])
+  @@index([hotspotId])
+}
+
+model Lead {
+  id             String   @id @default(cuid())
+  customerName   String
+  customerPhone  String
+  propertyId     String?
+  agentId        String?
+  source         String
+  topic          String?
+  notes          String?  @db.Text
+  stage          String   @default("New Lead")
+  lostReason     String?
+  dealValue      BigInt?
+  utmSource      String?
+  utmCampaign    String?
+  stageUpdatedAt DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  property   Property?      @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  agent      User?          @relation("AgentLeads", fields: [agentId], references: [id], onDelete: SetNull)
+  activities LeadActivity[]
+
+  @@index([stage, createdAt])
+  @@index([agentId, stage])
+  @@index([propertyId])
+  @@index([utmSource, createdAt])
+}
+
+model LeadActivity {
+  id        String   @id @default(cuid())
+  leadId    String
+  actorId   String?
+  type      String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+
+  lead  Lead  @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([leadId, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String?
+  action     String
+  targetType String
+  targetId   String?
+  summary    String   @db.Text
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([action, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model Survey {
+  id            String   @id @default(cuid())
+  userId        String?
+  propertyId    String
+  agentId       String?
+  customerName  String
+  customerPhone String
+  surveyDate    DateTime
+  surveyTime    String
+  status        String   @default("Menunggu")
+  notes         String?  @db.Text
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user     User?    @relation("CustomerSurveys", fields: [userId], references: [id], onDelete: SetNull)
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  agent    User?    @relation("AgentSurveys", fields: [agentId], references: [id], onDelete: SetNull)
+
+  @@index([propertyId, surveyDate, status])
+  @@index([agentId, status, surveyDate])
+  @@index([userId, createdAt])
+}
+
+model Favorite {
+  id         String   @id @default(cuid())
+  userId     String
+  propertyId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@index([propertyId])
+}
+
+model SavedFilter {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  criteria  Json
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String?  @db.Text
+  updatedAt DateTime @updatedAt
+}
+
+model AnalyticsEvent {
+  id          String   @id @default(cuid())
+  eventType   String
+  visitorHash String
+  path        String
+  propertyId  String?
+  referrer    String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  deviceType  String   @default("desktop")
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  property Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+
+  @@index([eventType, createdAt])
+  @@index([propertyId, eventType, createdAt])
+  @@index([utmSource, createdAt])
+  @@index([visitorHash, createdAt])
+}
+
+model ChatLog {
+  id               String   @id @default(cuid())
+  sessionKey       String
+  propertyId       String?
+  userMessage      String   @db.Text
+  detectedArea     String?
+  detectedCategory String?
+  escalatedToWa    Boolean  @default(false)
+  recommendedCount Int      @default(0)
+  aiSource         String   @default("llm")
+  createdAt        DateTime @default(now())
+
+  property Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([escalatedToWa, createdAt])
+}

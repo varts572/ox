@@ -1,0 +1,92 @@
+
+:root {
+  /* =========================================================
+     1. BRAND OVERRIDE ZONE (Ubah bagian ini saat rebranding)
+     ========================================================= */
+  --brand-primary: #1F1C18;
+  --brand-primary-hover: #332E28;
+  --brand-primary-active: #12100E;
+  --brand-primary-soft: #EFECE6;
+  --brand-primary-border: #C9C1B4;
+
+  --brand-secondary: #A67C52;
+  --brand-secondary-soft: #F5EFE6;
+  --brand-secondary-text: #765331;
+
+  /* UNIFIED DUOTONE ICON TOKEN */
+  --icon-duotone-fill: rgba(166, 124, 82, 0.22);
+  --icon-duotone: var(--icon-duotone-fill);
+
+  /* =========================================================
+     2. SURFACE & NEUTRAL TOKENS (Limestone Warm Palette)
+     ========================================================= */
+  --bg-canvas: #F6F4EF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #ECE7DE;
+  --bg-surface-hover: #E5E0D5;
+
+  /* =========================================================
+     3. TEXT HIERARCHY TOKENS (Kontras Tinggi untuk Usia 45-65+)
+     ========================================================= */
+  --text-primary: #171512;
+  --text-secondary: #433D36;
+  --text-muted: #625A50;
+  --text-inverse: #FFFFFF;
+
+  /* =========================================================
+     4. BORDER & DIVIDER TOKENS
+     ========================================================= */
+  --border-subtle: #E1DCD2;
+  --border-strong: #C5BEB1;
+  --border-focus: #A67C52;
+
+  /* =========================================================
+     5. SEMANTIC & ACTION TOKENS
+     ========================================================= */
+  --wa-primary: #15803D;
+  --wa-primary-hover: #166534;
+  --wa-soft: #DCFCE7;
+
+  --status-available-bg: #DCFCE7;
+  --status-available-text: #14532D;
+  --status-sold-bg: #EBE9E4;
+  --status-sold-text: #3F3B36;
+
+  --status-pending-bg: #FEF3C7;
+  --status-pending-text: #78350F;
+  --status-confirmed-bg: #DBEAFE;
+  --status-confirmed-text: #1E3A8A;
+  --status-completed-bg: #DCFCE7;
+  --status-completed-text: #14532D;
+  --status-cancelled-bg: #FEE2E2;
+  --status-cancelled-text: #7F1D1D;
+
+  --danger-primary: #B91C1C;
+  --danger-soft: #FEE2E2;
+
+  /* =========================================================
+     6. ELEVATION, RADIUS & SAFE-AREA LAYOUT TOKENS
+     ========================================================= */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 2px 10px rgba(31, 28, 24, 0.05), 0 1px 2px rgba(31, 28, 24, 0.04);
+  --shadow-card-hover: 0 14px 30px -6px rgba(31, 28, 24, 0.12);
+  --shadow-sticky: 0 -6px 20px rgba(31, 28, 24, 0.08);
+  --shadow-floating: 0 20px 44px -10px rgba(31, 28, 24, 0.20);
+
+  --nav-desktop-h: 72px;
+  --nav-mobile-top-h: 60px;
+  --nav-mobile-bottom-h: 66px;
+}
+
+.on-dark,
+.bg-brand-primary,
+.bg-wa,
+.glass-nav-pill,
+.glass-cta-dark {
+  --icon-duotone-fill: rgba(255, 255, 255, 0.22);
+  --icon-duotone: var(--icon-duotone-fill);
+}
